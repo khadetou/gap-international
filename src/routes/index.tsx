@@ -1,8 +1,12 @@
-import * as Dialog from '@radix-ui/react-dialog'
 import { createFileRoute } from '@tanstack/react-router'
 import { ArrowDown, ArrowRight, ArrowUpRight, Box, Cpu, Globe2, GraduationCap, Menu, Network, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, MouseEvent } from 'react'
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Textarea } from '@/components/ui/textarea'
 import { contactEmail, copy } from '../content'
 import type { Language } from '../content'
 
@@ -60,11 +64,11 @@ function Home() {
           <nav aria-label={t.menu} className="desktop-nav">{navigation}</nav>
           <div className="header-actions">
             <div className="languages" role="group" aria-label="English / Français">
-              <button type="button" lang="en" aria-label="English" aria-pressed={language === 'en'} onClick={() => chooseLanguage('en')}>EN</button>
-              <button type="button" lang="fr" aria-label="Français" aria-pressed={language === 'fr'} onClick={() => chooseLanguage('fr')}>FR</button>
+              <Button variant="ghost" type="button" lang="en" aria-label="English" aria-pressed={language === 'en'} onClick={() => chooseLanguage('en')}>EN</Button>
+              <Button variant="ghost" type="button" lang="fr" aria-label="Français" aria-pressed={language === 'fr'} onClick={() => chooseLanguage('fr')}>FR</Button>
             </div>
-            <button type="button" className="button primary header-cta" onClick={(event) => consult(event, t.partner)}>{t.partner}<ArrowUpRight size={16} aria-hidden="true" /></button>
-            <button type="button" className="icon-button mobile-trigger" aria-label={menuOpen ? t.close : t.menu} aria-expanded={menuOpen} aria-controls="mobile-nav" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
+            <Button type="button" className="button primary header-cta" onClick={(event) => consult(event, t.partner)}>{t.partner}<ArrowUpRight size={16} aria-hidden="true" /></Button>
+            <Button type="button" variant="ghost" className="icon-button mobile-trigger" aria-label={menuOpen ? t.close : t.menu} aria-expanded={menuOpen} aria-controls="mobile-nav" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</Button>
           </div>
         </div>
         {menuOpen && <nav className="shell mobile-nav" id="mobile-nav" aria-label={t.menu}>{navigation}</nav>}
@@ -78,8 +82,8 @@ function Home() {
               <h1 id="hero-title">{t.hero} <em>{t.heroEmphasis}</em></h1>
               <p className="hero-intro">{t.intro}</p>
               <div className="actions">
-                <a href="#capabilities" className="button primary">{t.explore}<ArrowDown size={17} aria-hidden="true" /></a>
-                <button type="button" className="button secondary" onClick={(event) => consult(event)}>{t.consult}<ArrowUpRight size={17} aria-hidden="true" /></button>
+                <Button asChild className="button primary"><a href="#capabilities">{t.explore}<ArrowDown size={17} aria-hidden="true" /></a></Button>
+                <Button type="button" variant="outline" className="button secondary" onClick={(event) => consult(event)}>{t.consult}<ArrowUpRight size={17} aria-hidden="true" /></Button>
               </div>
             </div>
             <div className="hero-art" aria-hidden="true">
@@ -104,7 +108,7 @@ function Home() {
                 <h3>{pillar.title}</h3>
                 <p>{pillar.description}</p>
                 <ul>{pillar.items.map((item) => <li key={item}>{item}</li>)}</ul>
-                <button type="button" className="text-button" onClick={(event) => show(event, { type: 'scope', index })}>{t.scope}<ArrowUpRight size={16} aria-hidden="true" /></button>
+                <Button type="button" variant="link" className="text-button" onClick={(event) => show(event, { type: 'scope', index })}>{t.scope}<ArrowUpRight size={16} aria-hidden="true" /></Button>
               </article>
             })}
           </div>
@@ -130,14 +134,14 @@ function Home() {
         <section className="section shell" id="programs">
           <SectionHeading title={t.programsTitle} description={t.programsIntro} />
           <div className="filters" role="group" aria-label={t.programsTitle}>
-            {t.filters.map((label, index) => <button type="button" key={index} aria-pressed={index === filter} onClick={() => setFilter(index)}>{label}</button>)}
+            {t.filters.map((label, index) => <Button variant="outline" type="button" key={index} aria-pressed={index === filter} onClick={() => setFilter(index)}>{label}</Button>)}
           </div>
           <div className="program-list">
             {t.programs.map((program, index) => (filter === 0 || filter === index + 1) && (
               <article className="program" key={index}>
                 <div><p className="category">{t.filters[index + 1]}</p><h3>{program.title}</h3><p>{program.description}</p></div>
                 <div className="program-outcome"><strong>{program.outcome}</strong><small>{t.reported}</small></div>
-                <button type="button" className="text-button" onClick={(event) => consult(event, t.brief + ': ' + program.title)}>{t.brief}<ArrowUpRight size={16} aria-hidden="true" /></button>
+                <Button type="button" variant="link" className="text-button" onClick={(event) => consult(event, t.brief + ': ' + program.title)}>{t.brief}<ArrowUpRight size={16} aria-hidden="true" /></Button>
               </article>
             ))}
           </div>
@@ -146,8 +150,8 @@ function Home() {
           <div className="contact-panel">
             <SectionHeading title={t.contactTitle} description={t.contactIntro} />
             <div className="actions">
-              <button type="button" className="button primary" onClick={(event) => consult(event)}>{t.consult}<ArrowUpRight size={16} aria-hidden="true" /></button>
-              <button type="button" className="button secondary" onClick={(event) => consult(event, t.deck)}>{t.deck}<ArrowUpRight size={16} aria-hidden="true" /></button>
+              <Button type="button" className="button primary" onClick={(event) => consult(event)}>{t.consult}<ArrowUpRight size={16} aria-hidden="true" /></Button>
+              <Button type="button" variant="outline" className="button secondary" onClick={(event) => consult(event, t.deck)}>{t.deck}<ArrowUpRight size={16} aria-hidden="true" /></Button>
             </div>
           </div>
         </section>
@@ -155,25 +159,22 @@ function Home() {
       <footer className="shell footer">
         <div><a className="brand" href="#top"><span className="brand-icon"><Box size={23} aria-hidden="true" /></span><span>GAP <small>INTERNATIONAL</small></span></a><p>{t.footer}</p></div>
         <div className="footer-contact"><a href={'mailto:' + contactEmail}>{contactEmail}</a><span>Dakar, Sénégal</span></div>
-        <button type="button" className="text-button" onClick={(event) => show(event, { type: 'privacy' })}>{t.legal}</button>
+        <Button type="button" variant="link" className="text-button" onClick={(event) => show(event, { type: 'privacy' })}>{t.legal}</Button>
       </footer>
 
-      <Dialog.Root open={dialog !== null} onOpenChange={(open) => { if (!open) setDialog(null) }}>
-        {dialog && <Dialog.Portal>
-          <Dialog.Overlay className="overlay" />
-          <Dialog.Content className="dialog" onCloseAutoFocus={(event) => { event.preventDefault(); opener.current?.focus() }}>
-            <Dialog.Close asChild><button type="button" className="icon-button dialog-close" aria-label={t.close}><X size={22} /></button></Dialog.Close>
+      <Dialog open={dialog !== null} onOpenChange={(open) => { if (!open) setDialog(null) }}>
+        {dialog && <DialogContent className="dialog block max-w-none ring-0 sm:max-w-none" overlayClassName="overlay" showCloseButton={false} onCloseAutoFocus={(event) => { event.preventDefault(); opener.current?.focus() }}>
+            <DialogClose asChild><Button type="button" variant="ghost" className="icon-button dialog-close" aria-label={t.close}><X size={22} /></Button></DialogClose>
             {dialog.type === 'inquiry' && <InquiryForm key={dialog.subject} language={language} subject={dialog.subject} />}
             {dialog.type === 'scope' && <>
-              <Dialog.Title>{t.pillars[dialog.index].title}</Dialog.Title>
-              <Dialog.Description>{t.pillars[dialog.index].description}</Dialog.Description>
+              <DialogTitle>{t.pillars[dialog.index].title}</DialogTitle>
+              <DialogDescription>{t.pillars[dialog.index].description}</DialogDescription>
               <ul className="scope-list">{t.pillars[dialog.index].items.map((item) => <li key={item}>{item}</li>)}</ul>
-              <button className="button primary" type="button" onClick={() => setDialog({ type: 'inquiry', subject: t.pillars[dialog.index].title })}>{t.consult}<ArrowRight size={16} aria-hidden="true" /></button>
+              <Button className="button primary" type="button" onClick={() => setDialog({ type: 'inquiry', subject: t.pillars[dialog.index].title })}>{t.consult}<ArrowRight size={16} aria-hidden="true" /></Button>
             </>}
-            {dialog.type === 'privacy' && <><Dialog.Title>{t.legal}</Dialog.Title><Dialog.Description>{t.privacy}</Dialog.Description></>}
-          </Dialog.Content>
-        </Dialog.Portal>}
-      </Dialog.Root>
+            {dialog.type === 'privacy' && <><DialogTitle>{t.legal}</DialogTitle><DialogDescription>{t.privacy}</DialogDescription></>}
+          </DialogContent>}
+      </Dialog>
     </>
   )
 }
@@ -219,20 +220,28 @@ function InquiryForm({ language, subject }: { language: Language; subject: strin
   }
 
   return <>
-    <Dialog.Title>{t.inquiry}</Dialog.Title>
-    <Dialog.Description>{t.formIntro} <span className="block">{contactEmail}</span></Dialog.Description>
+    <DialogTitle>{t.inquiry}</DialogTitle>
+    <DialogDescription>{t.formIntro} <span className="block">{contactEmail}</span></DialogDescription>
     <form className="inquiry-form" onSubmit={submit}>
-      <label>{t.name}<input autoComplete="name" name="name" required maxLength={120} /></label>
-      <label>{t.email}<input autoComplete="email" name="email" type="email" required maxLength={200} /></label>
-      <label>{t.organization}<input autoComplete="organization" name="organization" required maxLength={160} /></label>
-      <label>{t.topic}<select name="topic" defaultValue={subject}>{topics.map((topic) => <option key={topic}>{topic}</option>)}</select></label>
-      <label className="wide">{t.message}<textarea name="message" rows={4} required maxLength={1200} /></label>
-      <button className="button primary wide" type="submit">{t.draft}<ArrowUpRight size={16} aria-hidden="true" /></button>
+      <label>{t.name}<Input autoComplete="name" name="name" required maxLength={120} /></label>
+      <label>{t.email}<Input autoComplete="email" name="email" type="email" required maxLength={200} /></label>
+      <label>{t.organization}<Input autoComplete="organization" name="organization" required maxLength={160} /></label>
+      <div className="form-field">
+        <label htmlFor="inquiry-topic">{t.topic}</label>
+        <Select name="topic" defaultValue={subject}>
+          <SelectTrigger id="inquiry-topic" className="inquiry-select"><SelectValue /></SelectTrigger>
+          <SelectContent position="popper" className="inquiry-options">{topics.map((topic) => (
+            <SelectItem key={topic} value={topic}>{topic}</SelectItem>
+          ))}</SelectContent>
+        </Select>
+      </div>
+      <label className="wide">{t.message}<Textarea name="message" rows={4} required maxLength={1200} /></label>
+      <Button className="button primary wide" type="submit">{t.draft}<ArrowUpRight size={16} aria-hidden="true" /></Button>
       <a ref={emailLink} hidden tabIndex={-1} />
       {draft && <div className="draft wide">
         <p role="status">{t.draftStatus}</p>
-        <textarea aria-label={t.draft} readOnly rows={4} value={draft} />
-        <button type="button" className="text-button" onClick={copyDraft}>{t.copy}</button>
+        <Textarea aria-label={t.draft} readOnly rows={4} value={draft} />
+        <Button type="button" variant="link" className="text-button" onClick={copyDraft}>{t.copy}</Button>
         <span role="status">{copyFeedback}</span>
       </div>}
     </form>
