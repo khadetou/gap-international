@@ -1,5 +1,5 @@
 export type Language = 'en' | 'fr'
-export const contactEmail = 'partnerships@gap-international.org'
+export const contactEmail = 'contact@gapinter.org'
 
 const en = {
   nav: ['Capabilities', 'Approach', 'Impact', 'Programs', 'Contact'],
