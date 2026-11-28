@@ -10,34 +10,57 @@ const en = {
   footerNav: 'Footer navigation',
   hero: 'Advancing people',
   heroEmphasis: 'Expanding opportunities',
-  intro: 'Consulting, digital innovation and capability building for organizations and communities.',
+  intro: 'Connecting people, businesses and communities with the knowledge, technology and opportunities they need to grow and succeed.',
   consult: 'Schedule a Consultation',
   capabilityTitle: 'Capabilities',
-  pillarSummaries: [
-    'Modernize operations, simplify processes and unlock opportunities through digital solutions.',
-    'Build practical skills, leadership capacity and organizational effectiveness.',
-    'Strengthen local capabilities, widen access to opportunities and support lasting participation.',
-  ],
-  pillars: [
-    {
-      label: '01 • Advisory', title: 'Digital Transformation',
-      scopeTitle: 'Digital Transformation & Enterprise Modernization',
-      scopeDescription: 'We help leadership teams transition away from fragmented manual workflows toward agile, cloud-enabled, and AI-augmented operations with measurable ROI.',
-      deliverables: ['Comprehensive Digital Maturity & Workflow Bottleneck Audit', 'Custom AI Adoption Playbooks & Automated Reporting Pipelines', 'Cloud Collaboration & Enterprise Data Governance Frameworks', 'Change Management & Internal Champion Enablement'],
-    },
-    {
-      label: '02 • Capability', title: 'Professional Development',
-      scopeTitle: 'Executive Capability & Bilingual Workforce Academies',
-      scopeDescription: 'Structured, cohort-based learning programs designed for cross-border organizations seeking to elevate technical literacy, strategic leadership, and EN/FR fluency.',
-      deliverables: ['Executive AI & Digital Strategy Bootcamps (2-Day to 8-Week Tracks)', 'Bilingual (English/French) Business & Technical Communication Labs', 'Applied Data Analytics & Modern Product Management Workshops', 'Institutional Competency Assessments & Certification'],
-    },
-    {
-      label: '03 • Impact', title: 'Community Empowerment',
-      scopeTitle: 'Inclusive Digital Ecosystems & Grassroots Capacity Building',
-      scopeDescription: 'Partnering with NGOs, foundations, and public agencies to democratize digital skills, equip community innovation hubs, and build sustainable employment pathways.',
-      deliverables: ['Turnkey Community Digital Literacy & Coding Lab Setup', 'Youth Workforce Readiness & Digital Entrepreneurship Cohorts', 'Digital Capacity Strengthening for Non-Profits & Civic Agencies', 'Impact Measurement & Donor Reporting Dashboards'],
-    },
-  ],
+  pillarSummaries: 
+pillarSummaries: [
+  'Helping businesses grow, improve operations and embrace technology.',
+  'Developing practical skills, professional confidence and leadership capabilities.',
+  'Bridging the digital divide and expanding access to education and economic opportunities.',
+
+pillars: [
+  {
+    label: '01 • Advisory',
+    title: 'Business & Digital Advisory',
+    scopeTitle: 'Business Strategy & Digital Transformation',
+    scopeDescription: 'We help entrepreneurs, business leaders and organizations improve their operations, adopt relevant technologies and develop practical strategies for sustainable growth.',
+    deliverables: [
+      'Business Strategy & Operational Improvement',
+      'Digital Transformation & AI Adoption',
+      'Project Management & Coordination',
+      'International Business Development Support',
+      'Digital Workplace & Collaboration Solutions',
+    ],
+  },
+  {
+    label: '02 • Capability',
+    title: 'Professional Development',
+    scopeTitle: 'Executive Coaching & Practical Skills Development',
+    scopeDescription: 'Personalized coaching and practical training for executives, entrepreneurs, professionals and students seeking to develop relevant skills and succeed in an evolving professional environment.',
+    deliverables: [
+      'Personalized Executive & Technology Coaching',
+      'Artificial Intelligence & Digital Productivity',
+      'Executive English & Professional Immersion',
+      'Business Communication & Leadership Development',
+      'Digital Literacy & Career Readiness',
+    ],
+  },
+  {
+    label: '03 • Community',
+    title: 'Community Empowerment',
+    scopeTitle: 'Digital Inclusion & Community Development',
+    scopeDescription: 'We work to reduce the digital divide through accessible education, practical training and community-led initiatives that expand social and economic opportunities.',
+    deliverables: [
+      'Community-Based Digital Learning',
+      'Youth Employability & Workforce Readiness',
+      'Digital Literacy & AI Awareness Workshops',
+      'Community Capacity Building',
+      'Educational & Institutional Partnerships',
+    ],
+  },
+],
+
   scope: 'View Engagement Scope',
   deliverables: 'Key Deliverables & Formats',
   inquirePractice: 'Inquire About This Practice',
@@ -88,11 +111,52 @@ const en = {
   topics: ['Digital Transformation & Workflow AI', 'Professional Development & Bilingual Training', 'Community Empowerment & Digital Labs', 'Multi-Pillar Institutional Partnership'],
   draft: 'Open Executive Inquiry Draft',
   draftStatus: 'Your draft is ready. Send it from your email app, or copy it below.',
-  copy: 'Copy email text',
-  copied: 'Copied',
-  copyFailed: 'Copy unavailable. You can select the draft text.',
-  close: 'Close',
-}
+  copy: 
+pillars: [
+  {
+    ...en.pillars[0],
+    label: '01 • Conseil',
+    title: 'Conseil stratégique et numérique',
+    scopeTitle: 'Stratégie d’entreprise et transformation numérique',
+    scopeDescription: 'Nous accompagnons les entrepreneurs, les dirigeants et les organisations dans l’amélioration de leurs activités, l’adoption de technologies adaptées et la mise en place de stratégies de croissance durable.',
+    deliverables: [
+      'Stratégie d’entreprise et optimisation des activités',
+      'Transformation numérique et adoption de l’IA',
+      'Gestion et coordination de projets',
+      'Accompagnement au développement international',
+      'Outils numériques et solutions collaboratives',
+    ],
+  },
+  {
+    ...en.pillars[1],
+    label: '02 • Compétences',
+    title: 'Développement professionnel',
+    scopeTitle: 'Coaching de dirigeants et développement des compétences',
+    scopeDescription: 'Un accompagnement personnalisé et des formations pratiques destinés aux dirigeants, entrepreneurs, professionnels et étudiants souhaitant développer leurs compétences et réussir dans un environnement professionnel en pleine évolution.',
+    deliverables: [
+      'Coaching personnalisé des dirigeants et accompagnement technologique',
+      'Intelligence artificielle et productivité numérique',
+      'Anglais professionnel et immersion linguistique',
+      'Communication professionnelle et leadership',
+      'Compétences numériques et préparation à l’emploi',
+    ],
+  },
+  {
+    ...en.pillars[2],
+    label: '03 • Communauté',
+    title: 'Développement communautaire',
+    scopeTitle: 'Inclusion numérique et développement communautaire',
+    scopeDescription: 'Nous œuvrons à réduire la fracture numérique grâce à une éducation accessible, des formations pratiques et des initiatives locales favorisant les opportunités sociales et économiques.',
+    deliverables: [
+      'Formation numérique de proximité',
+      'Employabilité des jeunes et préparation à la vie professionnelle',
+      'Ateliers numériques et sensibilisation à l’IA',
+      'Renforcement des capacités communautaires',
+      'Partenariats éducatifs et institutionnels',
+    ],
+  },
+],
+
 
 const fr: typeof en = {
   ...en,
@@ -103,10 +167,14 @@ const fr: typeof en = {
   mobileMenuDescription: 'Naviguer sur le site de GAP International.',
   hero: 'Développer les talents',
   heroEmphasis: 'Élargir les horizons',
-  intro: 'Conseil, innovation numérique et renforcement des capacités pour les organisations et les communautés.',
-  consult: 'Planifier une consultation',
-  capabilityTitle: 'Expertises',
-  pillarSummaries: [
+  intro: 
+intro: 
+pillarSummaries: [
+  'Accompagner les entreprises dans leur croissance, optimiser leurs activités et faciliter leur transition numérique.',
+  'Développer les compétences pratiques, la confiance professionnelle et les capacités de leadership.',
+  'Réduire la fracture numérique et élargir l’accès à l’éducation et aux opportunités économiques.',
+],
+
     'Moderniser les opérations, simplifier les processus et saisir les possibilités offertes par le numérique.',
     'Développer les compétences pratiques, le leadership et l’efficacité des organisations.',
     'Renforcer les capacités locales, élargir l’accès aux opportunités et favoriser une participation durable.',
