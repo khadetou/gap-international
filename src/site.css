@@ -284,3 +284,28 @@ button { cursor: pointer; }
   .scroll-progress { display: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* GAP INTER - English hero layout adjustment */
+
+@media (min-width: 701px) {
+  .hero:lang(en) .hero-copy {
+    width: calc(41% - 16px);
+  }
+
+  .hero:lang(en) h1 {
+    font-size: clamp(2.05rem, 3.6vw, 4rem);
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .hero:lang(en) .hero-copy > p {
+    max-width: min(37ch, 100%);
+  }
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .hero:lang(en) .hero-copy {
+    width: calc(45% - 16px);
+  }
+}
