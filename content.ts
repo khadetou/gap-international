@@ -82,7 +82,7 @@ const en = {
   ],
   programInquiry: 'Ask about this program',
   impactLabel: 'Impact',
-  impactTitle: 'Making change meaningful',
+  impactTitle: 'Making changes meaningful',
   impactOutcomes: [
     ['Stronger organizations', 'More effective, adaptable and resilient.'],
     ['Confident professionals', 'Equipped with practical skills and leadership capacity.'],
