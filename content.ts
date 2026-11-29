@@ -82,7 +82,12 @@ const en = {
   ],
   programInquiry: 'Ask about this program',
   impactLabel: 'Impact',
-  impactTitle: 'Making changes meaningful',
+  
+impactTitle: 'Making changes meaningful',
+programProfilesLabel: 'From knowledge to action',
+programProfilesTitle: 'Our expertise in practice',
+programProfilesIntro: 'Practical programs and tailored support addressing real professional, organizational and community needs.',
+
   impactOutcomes: [
     ['Stronger organizations', 'More effective, adaptable and resilient.'],
     ['Confident professionals', 'Equipped with practical skills and leadership capacity.'],
@@ -200,7 +205,12 @@ const fr: typeof en = {
   ],
   programInquiry: 'Se renseigner sur ce programme',
   impactLabel: 'Impact',
-  impactTitle: 'Donner du sens au changement',
+  
+impactTitle: 'Donner du sens au changement',
+programProfilesLabel: 'Du savoir à l’action',
+programProfilesTitle: 'Notre expertise en action',
+programProfilesIntro: 'Des programmes pratiques et un accompagnement personnalisé répondant aux besoins des professionnels, des organisations et des communautés.',
+
   impactOutcomes: [
     ['Des organisations plus solides', 'Plus efficaces, adaptables et résilientes.'],
     ['Des professionnels plus confiants', 'Dotés de compétences pratiques et d’une capacité à diriger.'],
