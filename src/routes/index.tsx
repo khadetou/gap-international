@@ -12,14 +12,14 @@ import collaboration from '../assets/gap-collaboration.webp'
 import collaborationMobile from '../assets/gap-collaboration-mobile.webp'
 import wordmark from '../assets/gap-wordmark.webp'
 import workshop from '../assets/gap-workshop.webp'
-import digitalEn from '../assets/gap-digital-en.png'
-import digitalFr from '../assets/gap-digital-fr.png'
-import advisoryEn from '../assets/gap-advisory-en.png'
-import advisoryFr from '../assets/gap-advisory-fr.png'
-
 import { contactEmail, copy } from '../content'
 import type { Language } from '../content'
 import { useLandingMotion } from '../use-landing-motion'
+
+const digitalEn = '/gap-digital-en.png'
+const digitalFr = '/gap-digital-fr.png'
+const advisoryEn = '/gap-advisory-en.png'
+const advisoryFr = '/gap-advisory-fr.png'
 
 export const Route = createFileRoute('/')({ component: Home })
 
