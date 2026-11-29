@@ -294,8 +294,6 @@ function Home() {
     </div>
   </div>
 </section>
->
-
         <section className="contact" id="footer-contact" tabIndex={-1} aria-labelledby="contact-title">
           <div className="shell contact-layout">
             <h2 id="contact-title" data-scroll-reveal>{t.contactTitle}</h2>
