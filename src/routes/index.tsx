@@ -12,6 +12,11 @@ import collaboration from '../assets/gap-collaboration.webp'
 import collaborationMobile from '../assets/gap-collaboration-mobile.webp'
 import wordmark from '../assets/gap-wordmark.webp'
 import workshop from '../assets/gap-workshop.webp'
+import digitalEn from '../assets/gap-digital-en.png'
+import digitalFr from '../assets/gap-digital-fr.png'
+import advisoryEn from '../assets/gap-advisory-en.png'
+import advisoryFr from '../assets/gap-advisory-fr.png'
+
 import { contactEmail, copy } from '../content'
 import type { Language } from '../content'
 import { useLandingMotion } from '../use-landing-motion'
@@ -211,20 +216,85 @@ function Home() {
           </div>
         </section>
 
-        <section className="shell" id="impact" tabIndex={-1} aria-labelledby="impact-title">
-          <div className="impact">
-            <SectionHeading id="impact-title" label={t.impactLabel} title={t.impactTitle} />
-            <div className="impact-grid">
-              {t.impactOutcomes.map(([title, detail], index) => {
-                const Icon = impactIcons[index]
-                return <article className="impact-outcome" key={index} data-scroll-reveal>
-                  <span className="section-icon"><Icon aria-hidden="true" /></span>
-                  <h3>{title}</h3><p>{detail}</p>
-                </article>
-              })}
-            </div>
-          </div>
-        </section>
+        
+<section className="shell" id="impact" tabIndex={-1} aria-labelledby="impact-title">
+  <div className="impact">
+    <SectionHeading id="impact-title" label={t.impactLabel} title={t.impactTitle} />
+
+    <div className="impact-grid">
+      {t.impactOutcomes.map(([title, detail], index) => {
+        const Icon = impactIcons[index]
+        return (
+          <article className="impact-outcome" key={index} data-scroll-reveal>
+            <span className="section-icon"><Icon aria-hidden="true" /></span>
+            <h3>{title}</h3>
+            <p>{detail}</p>
+          </article>
+        )
+      })}
+    </div>
+
+    <div className="program-profiles">
+      <SectionHeading
+        id="program-profiles-title"
+        label={t.programProfilesLabel}
+        title={t.programProfilesTitle}
+        description={t.programProfilesIntro}
+      />
+
+      <div className="profile-grid">
+        <article className="profile-card">
+          <h3>Smart Digital Essentials</h3>
+          <p>
+            {language === 'fr'
+              ? 'Des compétences numériques pratiques pour le quotidien professionnel.'
+              : 'Practical digital skills for everyday professional life.'}
+          </p>
+          <a href={language === 'fr' ? digitalFr : digitalEn}
+             target="_blank" rel="noopener noreferrer">
+            <img
+              src={language === 'fr' ? digitalFr : digitalEn}
+              alt="Smart Digital Essentials"
+              width={320}
+              loading="lazy"
+            />
+            <span>
+              {language === 'fr' ? 'Découvrir le programme' : 'Explore the program'}
+            </span>
+          </a>
+        </article>
+
+        <article className="profile-card">
+          <h3>
+            {language === 'fr'
+              ? 'Conseil stratégique et transformation numérique'
+              : 'Strategic Advisory & Digital Transformation'}
+          </h3>
+          <p>
+            {language === 'fr'
+              ? 'Un accompagnement personnalisé pour les dirigeants et les organisations.'
+              : 'Tailored support for business leaders and organizations.'}
+          </p>
+          <a href={language === 'fr' ? advisoryFr : advisoryEn}
+             target="_blank" rel="noopener noreferrer">
+            <img
+              src={language === 'fr' ? advisoryFr : advisoryEn}
+              alt={language === 'fr'
+                ? 'Conseil stratégique'
+                : 'Strategic Advisory'}
+              width={320}
+              loading="lazy"
+            />
+            <span>
+              {language === 'fr' ? 'Découvrir le programme' : 'Explore the program'}
+            </span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+>
 
         <section className="contact" id="footer-contact" tabIndex={-1} aria-labelledby="contact-title">
           <div className="shell contact-layout">
