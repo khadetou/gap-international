@@ -7,7 +7,9 @@ import { defineConfig } from 'vite'
 export default defineConfig(({ command }) => ({
   plugins: [
     tailwind(),
-    tanstackStart(command === 'build' ? { prerender: { enabled: true, concurrency: 1 } } : undefined),
+    
+tanstackStart(command === 'build' ? { prerender: { enabled: true, concurrency: 1, crawlLinks: false } } : undefined),
+
     react(),
   ],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
